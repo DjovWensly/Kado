@@ -31,6 +31,6 @@ Cartes animées à envoyer à ses proches : on touche, ça s'illumine, le messag
 
 1. Cloudflare → Workers & Pages → Create → Pages → Connect to Git → choisir ce dépôt.
 2. Framework : *None*. Build command : vide. Output directory : `/`.
-3. Le site est en ligne sur `kado.pages.dev` (ou le nom proposé), et se met à jour à chaque push sur `main`.
+3. Le site est en ligne sur `https://kado.dwens.workers.dev/` et se met à jour à chaque push sur `main`.
 
-Si l'adresse finale n'est pas `https://kado.pages.dev`, remplacer cette adresse dans les balises `og:image`, `canonical`, `sitemap.xml` et `robots.txt`.
+Si l'adresse change (par exemple pour un vrai domaine), remplacer cette adresse dans les balises `og:image`, `canonical`, `sitemap.xml` et `robots.txt`.

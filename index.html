@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#a3141f">
+<title>Kado : cartes animées à envoyer à tes proches</title>
+<meta name="description" content="Cartes animées gratuites pour Noël, le Nouvel An et toutes les fêtes. Écris ton prénom, choisis un message et envoie le lien sur WhatsApp. En français, anglais et créole. Sans inscription, rien n'est enregistré.">
+<link rel="canonical" href="https://kado.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kado">
+<meta property="og:url" content="https://kado.pages.dev/">
+<meta property="og:title" content="Kado : des cartes animées à envoyer à ceux que tu aimes">
+<meta property="og:description" content="Noël, Nouvel An et bientôt d'autres fêtes. Gratuit, sans inscription.">
+<meta property="og:image" content="https://kado.pages.dev/assets/og-noel.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Karla:wght@400;700&family=Caveat+Brush&display=swap">
+<style>
+:root { --paper: #a3141f; --paper-2: #8c0f19; --gold: #ffd56b; --ink: #1b1030; --cream: #fff8e6; }
+* { box-sizing: border-box; min-width: 0; }
+html { background: var(--paper); }
+body {
+  margin: 0; color: #fff; font: 17px/1.5 Karla, system-ui, sans-serif; overflow-x: clip;
+  /* wrapping paper: little gold dots and stars */
+  background:
+    radial-gradient(circle at 12px 12px, rgba(255, 213, 107, .22) 2px, transparent 3px) 0 0 / 44px 44px,
+    radial-gradient(circle at 34px 34px, rgba(255, 255, 255, .1) 1.5px, transparent 2.5px) 0 0 / 44px 44px,
+    var(--paper);
+}
+a { color: inherit; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 18px; }
+header { display: flex; justify-content: flex-end; padding-top: 14px; gap: 6px; }
+.lang a { display: inline-block; padding: 6px 11px; border-radius: 999px; border: 2px solid rgba(255, 255, 255, .5); text-decoration: none; font-weight: 700; font-size: .85rem; min-height: 34px; }
+.lang a[aria-current] { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+/* the big gift: a vertical gold ribbon through the hero, with a bow on the title */
+.hero { position: relative; text-align: center; padding: 26px 0 40px; }
+.hero::before { content: ""; position: absolute; left: 50%; top: -60px; bottom: 0; width: 34px; transform: translateX(-50%); background: linear-gradient(90deg, #e3a92c, var(--gold) 40%, #e3a92c); z-index: 0; }
+.hero > * { position: relative; z-index: 1; }
+.bow { width: 120px; height: 70px; margin: 0 auto -8px; display: block; }
+h1 { font: 400 clamp(4.4rem, 20vw, 8rem)/.9 "Lilita One", sans-serif; margin: 0; color: var(--cream); text-shadow: 0 6px 0 var(--ink); letter-spacing: .01em; }
+.tag-line { display: inline-block; margin: 18px auto 0; background: var(--cream); color: var(--ink); padding: 12px 18px; border-radius: 6px; max-width: 30em; transform: rotate(-1.2deg); box-shadow: 0 5px 0 var(--ink); font-size: 1.05rem; }
+.tag-line strong { font: 1.45rem/1.1 "Caveat Brush", cursive; color: var(--paper); display: block; margin-bottom: 2px; }
+h2 { font: 400 clamp(1.8rem, 6vw, 2.4rem)/1.1 "Lilita One", sans-serif; margin: 0 0 16px; color: var(--gold); text-shadow: 0 3px 0 var(--ink); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 18px; padding-bottom: 10px; }
+.occ { display: flex; flex-direction: column; background: var(--cream); color: var(--ink); border: 3px solid var(--ink); border-radius: 16px; overflow: hidden; text-decoration: none; box-shadow: 0 6px 0 var(--ink); transition: transform .15s; }
+.occ:nth-child(odd) { transform: rotate(-1deg); }
+.occ:nth-child(even) { transform: rotate(1deg); }
+.occ:hover, .occ:focus-visible { transform: translateY(-4px) rotate(0); }
+.occ svg { display: block; width: 100%; height: auto; border-bottom: 3px solid var(--ink); }
+.occ div { padding: 12px 14px 16px; }
+.occ b { display: block; font: 400 1.5rem/1.1 "Lilita One", sans-serif; }
+.occ span { font-size: .95rem; }
+.occ.soon { opacity: .75; box-shadow: 0 6px 0 rgba(27, 16, 48, .6); pointer-events: none; }
+.occ .pill { display: inline-block; margin-top: 8px; font: 1.15rem "Caveat Brush", cursive; color: var(--paper); }
+.how { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 14px; margin: 34px 0 10px; padding: 0; list-style: none; counter-reset: s; }
+.how li { background: rgba(27, 16, 48, .35); border-radius: 14px; padding: 14px 16px; }
+.how li::before { counter-increment: s; content: counter(s); display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--gold); color: var(--ink); font: 400 1.2rem "Lilita One", sans-serif; margin-right: 8px; }
+footer { margin-top: 40px; padding: 22px 0 34px; border-top: 6px solid var(--gold); background: var(--ink); }
+footer p { margin: 4px 0; font-size: .95rem; }
+footer a { color: var(--gold); font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="lang" id="lang"></header>
+  <section class="hero">
+    <svg class="bow" viewBox="0 0 120 70" aria-hidden="true"><path d="M60 46 C 30 -6, -6 20, 10 44 C 22 62, 46 52, 60 46 C 74 52, 98 62, 110 44 C 126 20, 90 -6, 60 46Z" fill="#ffd56b" stroke="#1b1030" stroke-width="4" stroke-linejoin="round"/><circle cx="60" cy="46" r="11" fill="#e3a92c" stroke="#1b1030" stroke-width="4"/></svg>
+    <h1>Kado</h1>
+    <p class="tag-line"><strong id="t-hook"></strong><span id="t-intro"></span></p>
+  </section>
+
+  <h2 id="t-choose"></h2>
+  <div class="cards" id="cards"></div>
+
+  <ol class="how" id="how"></ol>
+</div>
+<footer>
+  <div class="wrap">
+    <p id="t-free"></p>
+    <p><span id="t-games"></span> <a href="https://fun.gamer.gd/" target="_blank" rel="noopener">Soirée Jeux</a></p>
+    <p><span id="t-by"></span> <a href="https://dwens.gamer.gd/" target="_blank" rel="noopener">Dwens</a></p>
+  </div>
+</footer>
+<script>
+{
+  const T = {
+    fr: {
+      hook: 'Un petit cadeau à ouvrir', intro: 'Des cartes animées à envoyer à ceux que tu aimes : ils touchent, ça s\'illumine, ton message apparaît.',
+      choose: 'Choisis ta carte', soon: 'Bientôt', free: 'Gratuit, sans inscription. Rien n\'est enregistré : ton prénom voyage seulement dans le lien.',
+      games: 'Envie de jouer avec tes proches ?', by: 'Fait avec amour par',
+      how: ['Choisis une carte et ouvre-la.', 'Écris ton prénom et choisis ton message.', 'Envoie le lien sur WhatsApp : la surprise est pour eux.'],
+      occ: { noel: ['Noël', 'Le sapin s\'allume, le cadeau s\'ouvre.'], an: ['Nouvel An', 'Feux d\'artifice et soupe joumou.'], val: ['Saint-Valentin', 'Pour ton cœur.'], bday: ['Anniversaire', 'Pour toute l\'année.'] }
+    },
+    en: {
+      hook: 'A little gift to open', intro: 'Animated cards to send to the people you love: they tap, it lights up, your message appears.',
+      choose: 'Pick your card', soon: 'Coming soon', free: 'Free, no sign-up. Nothing is saved: your name only travels in the link.',
+      games: 'Want to play with your loved ones?', by: 'Made with love by',
+      how: ['Pick a card and open it.', 'Type your name and pick your message.', 'Send the link on WhatsApp: the surprise is theirs.'],
+      occ: { noel: ['Christmas', 'The tree lights up, the gift opens.'], an: ['New Year', 'Fireworks and soup joumou.'], val: ['Valentine\'s Day', 'For your sweetheart.'], bday: ['Birthday', 'All year round.'] }
+    },
+    ht: {
+      hook: 'Yon ti kado pou louvri', intro: 'Kat anime pou voye bay moun ou renmen : yo touche, li limen, mesaj ou parèt.',
+      choose: 'Chwazi kat ou', soon: 'Byento', free: 'Gratis, pa bezwen enskri. Nou pa anrejistre anyen : non w vwayaje sèlman nan lyen an.',
+      games: 'Ou anvi jwe ak moun ou renmen ?', by: 'Fèt ak lanmou pa',
+      how: ['Chwazi yon kat epi louvri l.', 'Ekri non w epi chwazi mesaj ou.', 'Voye lyen an sou WhatsApp : sipriz la se pou yo.'],
+      occ: { noel: ['Nwèl', 'Pye bwa a limen, kado a louvri.'], an: ['Nouvèl Ane', 'Fedatifis ak soup joumou.'], val: ['Sen Valanten', 'Pou kè w.'], bday: ['Anivèsè', 'Pou tout ane a.'] }
+    }
+  };
+  const ART = {
+    noel: '<svg viewBox="0 0 240 130"><rect width="240" height="130" fill="#152a6b"/><circle cx="40" cy="30" r="14" fill="#eef3ff"/><path d="M0 110 Q 120 92 240 106 V130 H0Z" fill="#c9d3f5"/><path d="M120 14 L150 56 H136 L162 90 H78 L104 56 H90Z" fill="#1d6b45"/><rect x="113" y="90" width="14" height="14" fill="#5b3418"/><circle cx="120" cy="14" r="6" fill="#ffd56b"/><circle cx="108" cy="72" r="3" fill="#ff5a5f"/><circle cx="132" cy="62" r="3" fill="#5ad1ff"/><circle cx="140" cy="82" r="3" fill="#ffd56b"/><rect x="160" y="88" width="30" height="24" rx="2" fill="#c8202e"/><rect x="172" y="88" width="6" height="24" fill="#ffd56b"/></svg>',
+    an: '<svg viewBox="0 0 240 130"><rect width="240" height="130" fill="#2a1458"/><g fill="none" stroke-width="2.5" stroke-linecap="round"><g stroke="#ffd56b" transform="translate(70 40)"><path d="M0-22V-10M0 10V22M-22 0H-10M10 0H22M-15-15L-8-8M8 8L15 15M-15 15L-8 8M8-8L15-15"/></g><g stroke="#ff5a8a" transform="translate(170 34)"><path d="M0-18V-8M0 8V18M-18 0H-8M8 0H18M-12-12L-6-6M6 6L12 12M-12 12L-6 6M6-6L12-12"/></g></g><path d="M0 100 L40 84 L80 96 L130 78 L180 92 L240 82 V130 H0Z" fill="#1c1238"/><path d="M84 104 Q 84 126 120 126 Q 156 126 156 104Z" fill="#4a4a58"/><ellipse cx="120" cy="104" rx="38" ry="7" fill="#ffb23e"/><path d="M110 96 q-5-8 0-16 M128 96 q-5-8 0-16" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/></svg>',
+    val: '<svg viewBox="0 0 240 130"><rect width="240" height="130" fill="#ffd1e0"/><path d="M120 108 C 60 70, 80 22, 120 46 C 160 22, 180 70, 120 108Z" fill="#d6295f"/></svg>',
+    bday: '<svg viewBox="0 0 240 130"><rect width="240" height="130" fill="#13a8a8"/><rect x="80" y="66" width="80" height="44" rx="6" fill="#fff8e6"/><rect x="80" y="80" width="80" height="8" fill="#d6295f"/><rect x="104" y="46" width="6" height="20" fill="#ffd56b"/><rect x="130" y="46" width="6" height="20" fill="#ffd56b"/><circle cx="107" cy="42" r="4" fill="#ff8a3d"/><circle cx="133" cy="42" r="4" fill="#ff8a3d"/></svg>'
+  };
+  const q = new URLSearchParams(location.search);
+  let L = q.get('l') || ((navigator.language || 'fr').startsWith('en') ? 'en' : 'fr');
+  if (!T[L]) L = 'fr';
+  const t = T[L], suffix = L === 'fr' ? '' : '?l=' + L;
+  document.documentElement.lang = L;
+  for (const k of ['hook', 'intro', 'choose', 'free', 'games', 'by']) document.getElementById('t-' + k).textContent = t[k];
+  document.getElementById('lang').innerHTML = [['fr', 'FR'], ['en', 'EN'], ['ht', 'KR']].map(([c, n]) => '<a href="./' + (c === 'fr' ? '?l=fr' : '?l=' + c) + '"' + (c === L ? ' aria-current="true"' : '') + '>' + n + '</a>').join('');
+  const list = [['noel', 'noel.html'], ['an', 'nouvel-an.html'], ['val', ''], ['bday', '']];
+  document.getElementById('cards').innerHTML = list.map(([id, href]) => {
+    const [name, line] = t.occ[id];
+    return href
+      ? '<a class="occ" href="' + href + suffix + '">' + ART[id] + '<div><b>' + name + '</b><span>' + line + '</span></div></a>'
+      : '<div class="occ soon" aria-disabled="true">' + ART[id] + '<div><b>' + name + '</b><span>' + line + '</span><br><span class="pill">' + t.soon + '</span></div></div>';
+  }).join('');
+  document.getElementById('how').innerHTML = t.how.map(s => '<li>' + s + '</li>').join('');
+}
+</script>
+</body>
+</html>

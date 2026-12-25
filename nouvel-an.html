@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#140a30">
+<title>Un vœu de Nouvel An pour toi</title>
+<meta name="description" content="Allume la fusée, soulève le couvercle de la soupe joumou et découvre ton vœu de bonne année. Puis envoie ta propre carte animée à tes proches.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kado">
+<meta property="og:title" content="🎆 Quelqu'un a un vœu de bonne année pour toi">
+<meta property="og:description" content="Allume la fusée et soulève le couvercle.">
+<meta property="og:image" content="https://kado.pages.dev/assets/og-nouvel-an.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&family=Karla:wght@400;700&family=Caveat+Brush&display=swap">
+<link rel="stylesheet" href="assets/kado.css">
+<style>
+:root { --title-font: "Pacifico"; }
+.name, .card h1, .card .sign { font-weight: 400; }
+.name { font-size: clamp(2.6rem, 13vw, 4.6rem); line-height: 1.2; }
+.card h1 { font-size: clamp(2rem, 9.5vw, 3rem); line-height: 1.25; }
+.card .sign { font-size: clamp(2.2rem, 10vw, 3.4rem); line-height: 1.25; }
+/* New Year scene */
+.town circle { opacity: .5; transition: opacity .6s; }
+.lit .town circle { opacity: 1; animation: twinkle 2.2s ease-in-out infinite; }
+@keyframes twinkle { 50% { opacity: .45; } }
+#year { opacity: 0; transform: scale(.6); transform-box: fill-box; transform-origin: center; transition: opacity 1s, transform 1.2s cubic-bezier(.3, 1.6, .5, 1); }
+.lit #year { opacity: 1; transform: none; }
+#rocket { transition: transform 1.1s cubic-bezier(.5, 0, .9, .5), opacity .2s 1s; transform-box: view-box; }
+.lit #rocket, .flying #rocket { transform: translate(140px, -560px); opacity: 0; }
+#rocket .fuse { animation: fuse .5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes fuse { 50% { transform: scale(1.5); opacity: .6; } }
+#pot .bob { animation: bob 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
+@keyframes bob { 50% { transform: translateY(-3px) rotate(-1deg); } }
+#pot.wait .bob, .open #pot .bob { animation: none; }
+#lid2 { transition: transform .8s cubic-bezier(.4, -.4, .3, 1.4); transform-box: fill-box; transform-origin: 100% 100%; }
+.open #lid2 { transform: translate(70px, -70px) rotate(24deg); }
+#steam path { opacity: 0; }
+.open #steam path { animation: steam 2.6s ease-in infinite; }
+.open #steam path:nth-child(2) { animation-delay: .8s; }
+.open #steam path:nth-child(3) { animation-delay: 1.6s; }
+@keyframes steam { 0% { opacity: 0; transform: translateY(10px); } 30% { opacity: .7; } 100% { opacity: 0; transform: translateY(-70px); } }
+</style>
+</head>
+<body class="card-page">
+<div class="stage" id="stage">
+  <svg id="scene" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Nuit du Nouvel An sur les mornes, une soupe joumou sur la table">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0726"/><stop offset=".55" stop-color="#2a1458"/><stop offset="1" stop-color="#7a2e6e"/></linearGradient>
+      <linearGradient id="table" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4f26"/><stop offset="1" stop-color="#5a2f14"/></linearGradient>
+      <linearGradient id="iron" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a3a46"/><stop offset=".35" stop-color="#5b5b6b"/><stop offset="1" stop-color="#202028"/></linearGradient>
+      <radialGradient id="pumpkin" cx=".4" cy=".35"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#d9661c"/></radialGradient>
+      <radialGradient id="soupg" cx=".5" cy=".5"><stop offset="0" stop-color="#ffb23e"/><stop offset="1" stop-color="#e0761c"/></radialGradient>
+      <linearGradient id="yearg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#ffc94a"/></linearGradient>
+    </defs>
+    <rect width="400" height="800" fill="url(#sky)"/>
+    <g id="stars"></g>
+    <text id="year" x="200" y="250" text-anchor="middle" font-family="Pacifico, cursive" font-size="92" fill="url(#yearg)" stroke="#8a5a12" stroke-width="1.5"></text>
+    <!-- the mornes, with the lights of the houses -->
+    <path d="M0 470 L60 420 L110 450 L170 390 L240 440 L300 400 L360 430 L400 410 L400 800 L0 800Z" fill="#2a1a52"/>
+    <path d="M0 540 Q 60 480 130 510 T 260 490 T 400 500 L400 800 L0 800Z" fill="#1c1238"/>
+    <g class="town" id="town" fill="#ffcf6b"></g>
+    <!-- the table -->
+    <rect x="0" y="640" width="400" height="160" fill="url(#table)"/>
+    <rect x="0" y="636" width="400" height="10" fill="#a8622f"/>
+    <!-- bunting in the colours of the flag, for 1 January -->
+    <path d="M-10 600 Q 200 640 410 600" fill="none" stroke="#f3e6c8" stroke-width="1.5"/>
+    <g id="bunting"></g>
+    <!-- the joumou (pumpkin) -->
+    <g transform="translate(70 590)">
+      <ellipse cx="40" cy="38" rx="44" ry="34" fill="url(#pumpkin)"/>
+      <path d="M40 6 Q 24 38 40 72 M40 6 Q 56 38 40 72 M40 6 Q 4 38 22 70 M40 6 Q 76 38 58 70" fill="none" stroke="#b9531a" stroke-width="2"/>
+      <path d="M40 8 Q 38 -4 48 -10" stroke="#2f6b2a" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M46 -6 Q 62 -16 66 -2 Q 54 0 46 -6Z" fill="#3f8f37"/>
+    </g>
+    <!-- the rocket in its bottle -->
+    <g transform="translate(26 560)">
+      <path d="M8 80 Q 4 50 12 40 L12 24 L24 24 L24 40 Q 32 50 28 80Z" fill="#2f6f5e" opacity=".85"/>
+    </g>
+    <g id="rocket" aria-label="Fusée">
+      <rect x="43" y="470" width="2.5" height="110" fill="#c79a5b"/>
+      <path d="M38 470 L44 448 L50 470Z" fill="#ffd56b"/>
+      <rect x="38" y="470" width="12" height="34" rx="2" fill="#d6295f"/>
+      <rect x="38" y="480" width="12" height="5" fill="#fff"/>
+      <circle class="fuse" cx="44" cy="508" r="4" fill="#ffd56b"/>
+      <circle cx="44" cy="490" r="22" fill="#ffd56b" opacity=".12"/>
+    </g>
+    <!-- the pot of soup joumou -->
+    <g id="pot" transform="translate(180 560)" aria-label="Chaudron de soupe joumou">
+      <g id="steam" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round">
+        <path d="M60 0 q -12 -16 0 -32 q 12 -16 0 -32"/><path d="M90 -4 q -12 -16 0 -32 q 12 -16 0 -32"/><path d="M120 0 q -12 -16 0 -32 q 12 -16 0 -32"/>
+      </g>
+      <g class="bob">
+        <ellipse cx="90" cy="16" rx="86" ry="14" fill="url(#soupg)"/>
+        <circle cx="70" cy="14" r="4" fill="#f6e2b3"/><circle cx="104" cy="18" r="3.5" fill="#7cb342"/><circle cx="118" cy="12" r="3" fill="#f6e2b3"/>
+        <path d="M4 16 Q 4 92 90 92 Q 176 92 176 16" fill="url(#iron)"/>
+        <rect x="-8" y="24" width="18" height="8" rx="4" fill="#2a2a33"/><rect x="170" y="24" width="18" height="8" rx="4" fill="#2a2a33"/>
+        <g id="lid2">
+          <ellipse cx="90" cy="14" rx="90" ry="16" fill="#4a4a58"/>
+          <ellipse cx="90" cy="10" rx="76" ry="10" fill="#5e5e70"/>
+          <rect x="80" y="-6" width="20" height="10" rx="4" fill="#2a2a33"/>
+        </g>
+        <g id="tag2"><rect x="44" y="44" width="92" height="28" rx="4" fill="#fff8e6" transform="rotate(-4 90 58)"/>
+          <text id="tagText" x="90" y="63" text-anchor="middle" font-family="Caveat Brush, cursive" font-size="13" fill="#7a1a20" transform="rotate(-4 90 58)"></text></g>
+      </g>
+    </g>
+  </svg>
+  <canvas id="fx"></canvas>
+</div>
+<script src="assets/kado.js"></script>
+<script>
+(function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  var seed = 11; function rnd() { seed = seed * 16807 % 2147483647; return (seed - 1) / 2147483646; }
+  for (var i = 0; i < 80; i++) el('circle', { cx: rnd() * 400, cy: rnd() * 420, r: rnd() * 1.3 + .3, fill: '#fff', opacity: rnd() * .7 + .2 }, document.getElementById('stars'));
+  // house lights scattered on the hills
+  for (i = 0; i < 46; i++) {
+    var x = rnd() * 400, y = 470 + rnd() * 150;
+    var c = el('circle', { cx: x, cy: y, r: rnd() * 1.4 + .9 }, document.getElementById('town'));
+    c.style.animationDelay = (rnd() * 2.2).toFixed(2) + 's';
+  }
+  for (i = 0; i < 14; i++) {
+    var t = (i + .5) / 14, bx = -10 + t * 420, by = 600 + 4 * 40 * t * (1 - t) * 1;
+    el('path', { d: 'M' + (bx - 12) + ' ' + by + ' L' + (bx + 12) + ' ' + by + ' L' + bx + ' ' + (by + 20) + 'Z', fill: i % 2 ? '#d21034' : '#00209f' }, document.getElementById('bunting'));
+  }
+
+  // November-December: wish for next year; the rest of the time: this year
+  var now = new Date(), Y = now.getMonth() >= 10 ? now.getFullYear() + 1 : now.getFullYear();
+  document.getElementById('year').textContent = String(Y);
+  var stage = document.getElementById('stage');
+
+  function show(k) {
+    var x = 60 + Math.random() * 280, y = 90 + Math.random() * 230;
+    k.firework(x, y, 640);
+    k.later(function () { k.boom(); }, 650);
+  }
+  function loop(k) { show(k); k.later(function () { loop(k); }, 1300 + Math.random() * 900); }
+
+  Kado.start({
+    snow: false,
+    beat: .26,
+    // Auld Lang Syne (traditional, public domain)
+    tune: [[523, 1], [698, 1.5], [698, .5], [698, 1], [880, 1], [784, 1.5], [698, .5], [784, 1], [880, 1], [698, 1.5], [698, .5], [880, 1], [1047, 1], [1175, 3]],
+    texts: {
+      fr: {
+        sub: 'a un vœu de Nouvel An pour toi', mine: 'Ta carte de bonne année', mineSub: 'Allume la fusée, puis écris ton prénom',
+        rocket: 'Allume la fusée 🎆', pot: 'Soulève le couvercle 🍲', title: 'Bonne année ' + Y + ' !',
+        msgs: ['Que ' + Y + ' t\'apporte la santé, la paix et la réussite. Bonne année, et bon appétit devant ta soupe joumou !',
+               'Merci pour cette année passée ensemble. Que la nouvelle soit encore plus belle, pour toi et toute ta famille.',
+               '1er janvier : on fête la liberté, on partage la soupe et on commence l\'année ensemble. Bòn ane !'],
+        waText: '🎆 J\'ai un vœu de bonne année pour toi, ouvre-le ici : '
+      },
+      en: {
+        sub: 'has a New Year wish for you', mine: 'Your New Year card', mineSub: 'Light the rocket, then type your name',
+        rocket: 'Light the rocket 🎆', pot: 'Lift the lid 🍲', title: 'Happy New Year ' + Y + '!',
+        msgs: ['May ' + Y + ' bring you health, peace and success. Happy New Year, and enjoy your soup joumou!',
+               'Thank you for this year together. May the new one be even better, for you and all your family.',
+               'January 1st: we celebrate freedom, share the soup and start the year together. Bòn ane!'],
+        waText: '🎆 I have a New Year wish for you, open it here: '
+      },
+      ht: {
+        sub: 'gen yon vè bòn ane pou ou', mine: 'Kat bòn ane ou', mineSub: 'Limen fize a, epi ekri non w',
+        rocket: 'Limen fize a 🎆', pot: 'Leve kouvèti a 🍲', title: 'Bòn ane ' + Y + ' !',
+        msgs: ['Mwen swete ' + Y + ' pote lasante, lapè ak siksè pou ou. Bòn ane, e bon apeti ak soup joumou a !',
+               'Mèsi pou ane nou pase ansanm nan. Mwen swete nouvo ane a pi bèl toujou, pou ou ak tout fanmi w.',
+               '1ye janvye : nou fete libète, nou pataje soup la, nou kòmanse ane a ansanm. Bòn ane !'],
+        waText: '🎆 Mwen gen yon vè bòn ane pou ou, louvri l la a : '
+      }
+    },
+    paint: function (from) { document.getElementById('tagText').textContent = from; document.getElementById('tag2').style.display = from ? '' : 'none'; },
+    steps: [
+      { el: '#rocket', hint: 'rocket', run: function (k) {
+        stage.classList.add('flying');
+        k.later(function () {
+          stage.classList.add('lit'); k.burst(200, 220, 110, 3.6, ['#ffd56b', '#fff3c4', '#ff5a8a', '#ffffff'], .03); k.boom(); k.chime();
+          k.later(function () { loop(k); }, 900);
+        }, 1100);
+        return 2600;
+      } },
+      { el: '#pot', hint: 'pot', run: function (k) {
+        stage.classList.add('open'); k.chime();
+        k.burst(270, 560, 90, 3.4, ['#ffd56b', '#ffb23e', '#ffffff']);
+        return 1300;
+      } }
+    ],
+    reset: function () { stage.classList.remove('lit', 'open', 'flying'); }
+  });
+})();
+</script>
+</body>
+</html>
